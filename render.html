@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You — Romantic Rose Animation</title>
+<style>
+  @font-face {
+    font-family: 'EdwardianLove';
+    src: url('assets/EdwardianScript.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  canvas {
+    display: block;
+    background: #000;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  body.export-mode canvas {
+    width: 1080px;
+    height: 1920px;
+    max-width: none;
+    max-height: none;
+  }
+  #controls {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(18, 4, 8, 0.72);
+    border: 1px solid rgba(255, 45, 75, 0.35);
+    border-radius: 999px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffdce3;
+    font-size: 13px;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.3s;
+  }
+  body.export-mode #controls { display: none; }
+  #controls button {
+    background: rgba(255, 35, 70, 0.25);
+    border: 1px solid rgba(255, 70, 95, 0.55);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 14px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  #controls button:hover { background: rgba(255, 35, 70, 0.45); }
+  #scrub { width: 180px; accent-color: #ff264f; }
+  #status {
+    position: fixed; top: 10px; left: 10px; color: #f66; font: 12px monospace;
+    display: none;
+  }
+  body.export-mode #status { display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<div id="status">loading...</div>
+<div id="controls">
+  <button id="playBtn">Pause</button>
+  <button id="restartBtn">Replay</button>
+  <input id="scrub" type="range" min="0" max="15" step="0.01" value="0">
+  <span id="timeLbl">0.0s / 15.0s</span>
+</div>
+<script src="render.js"></script>
+</body>
+</html>
